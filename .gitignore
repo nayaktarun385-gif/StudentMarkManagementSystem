@@ -1,0 +1,11 @@
+target/
+.tools/
+*.zip
+.idea/
+*.iml
+*.log
+.env
+.DS_Store
+.classpath
+.project
+.settings/

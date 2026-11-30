@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex University ERP - Academic Management System</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- Custom Design System CSS -->
+    <link href="/css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- =================================================================
+         SIDEBAR NAVIGATION
+         ================================================================= -->
+    <aside class="app-sidebar" id="appSidebar">
+        <div class="sidebar-header">
+            <div class="brand-icon">
+                <i class="bi bi-mortarboard-fill"></i>
+            </div>
+            <div class="brand-info">
+                <div class="brand-title">Apex University</div>
+                <div class="brand-subtitle">Academic ERP Suite</div>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-section-title">Core Modules</div>
+            <a href="#" class="nav-item-link active" data-section="dashboard">
+                <i class="bi bi-speedometer2"></i>
+                <span class="nav-text">Dashboard</span>
+            </a>
+            <a href="#" class="nav-item-link" data-section="students">
+                <i class="bi bi-people-fill"></i>
+                <span class="nav-text">Students</span>
+            </a>
+            <a href="#" class="nav-item-link" data-section="teachers">
+                <i class="bi bi-person-video3"></i>
+                <span class="nav-text">Faculty & Teachers</span>
+            </a>
+            <a href="#" class="nav-item-link" data-section="departments">
+                <i class="bi bi-buildings"></i>
+                <span class="nav-text">Departments</span>
+            </a>
+            <a href="#" class="nav-item-link" data-section="subjects">
+                <i class="bi bi-journal-bookmark"></i>
+                <span class="nav-text">Subjects & Courses</span>
+            </a>
+
+            <div class="nav-section-title">Examinations & Marks</div>
+            <a href="#" class="nav-item-link" data-section="examinations">
+                <i class="bi bi-calendar-event"></i>
+                <span class="nav-text">Examinations</span>
+            </a>
+            <a href="#" class="nav-item-link" data-section="marks">
+                <i class="bi bi-pencil-square"></i>
+                <span class="nav-text">Marks Management</span>
+            </a>
+            <a href="#" class="nav-item-link" data-section="results">
+                <i class="bi bi-file-earmark-ruled-fill"></i>
+                <span class="nav-text">Results & Marksheet</span>
+            </a>
+
+            <div class="nav-section-title">System & Audit</div>
+            <a href="#" class="nav-item-link" data-section="inspector">
+                <i class="bi bi-database-check"></i>
+                <span class="nav-text">Auto-Increment Audit</span>
+            </a>
+            <a href="#" class="nav-item-link" data-section="settings">
+                <i class="bi bi-gear-fill"></i>
+                <span class="nav-text">Settings</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-profile-badge">
+                <div class="user-avatar">AD</div>
+                <div class="user-meta">
+                    <div class="user-name">Administrator</div>
+                    <div class="user-role">Super Admin</div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- =================================================================
+         MAIN CONTENT AREA
+         ================================================================= -->
+    <div class="main-wrapper" id="mainWrapper">
+
+        <!-- TOPBAR -->
+        <header class="app-topbar no-print">
+            <div class="topbar-left">
+                <button class="btn-toggle-sidebar" id="sidebarToggle" title="Toggle Sidebar">
+                    <i class="bi bi-list fs-5"></i>
+                </button>
+                <div class="breadcrumb-box">
+                    <h1 id="pageTitle">Executive Overview</h1>
+                    <span>Apex University ERP v1.0 • Connected to MySQL Engine</span>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <a href="/api/download/full" class="btn btn-sm btn-primary fw-bold d-flex align-items-center gap-1 shadow-sm" download>
+                    <i class="bi bi-file-earmark-zip-fill"></i> Download Project ZIP
+                </a>
+                <a href="/api/download/source" class="btn btn-sm btn-outline-primary fw-bold d-flex align-items-center gap-1" download>
+                    <i class="bi bi-code-slash"></i> Source Only (72 KB)
+                </a>
+                <div class="live-badge">
+                    <span>LIVE SYSTEM</span>
+                </div>
+                <select class="academic-selector">
+                    <option selected>AY 2024-2025 • Odd Sem</option>
+                    <option>AY 2024-2025 • Even Sem</option>
+                </select>
+                <button class="btn-icon-action" title="Quick Notifications">
+                    <i class="bi bi-bell"></i>
+                </button>
+                <div class="user-avatar" style="width: 38px; height: 38px; background: var(--grad-primary);">
+                    <i class="bi bi-person-fill"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- PAGE CONTENT CONTAINER -->
+        <main class="page-content">
+
+            <!-- =========================================================
+                 SECTION 1: DASHBOARD
+                 ========================================================= -->
+            <section id="section-dashboard" class="erp-section">
+                <!-- KPI Statistic Cards -->
+                <div class="row g-3 mb-4">
+                    <div class="col-xl-3 col-md-6">
+                        <div class="stat-card blue">
+                            <div class="stat-top">
+                                <div class="stat-icon blue"><i class="bi bi-people-fill"></i></div>
+                                <span class="stat-trend up"><i class="bi bi-arrow-up-short"></i>+12%</span>
+                            </div>
+                            <div class="stat-title">Total Students</div>
+                            <div class="stat-value" id="statStudents">0</div>
+                            <div class="stat-subtext">Active Enrolled Candidates</div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6">
+                        <div class="stat-card purple">
+                            <div class="stat-top">
+                                <div class="stat-icon purple"><i class="bi bi-person-badge-fill"></i></div>
+                                <span class="stat-trend up"><i class="bi bi-check-circle"></i>100%</span>
+                            </div>
+                            <div class="stat-title">Total Faculty</div>
+                            <div class="stat-value" id="statTeachers">0</div>
+                            <div class="stat-subtext">Professors & Instructors</div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6">
+                        <div class="stat-card cyan">
+                            <div class="stat-top">
+                                <div class="stat-icon cyan"><i class="bi bi-journal-check"></i></div>
+                                <span class="stat-trend up">Accredited</span>
+                            </div>
+                            <div class="stat-title">Curriculum Subjects</div>
+                            <div class="stat-value" id="statSubjects">0</div>
+                            <div class="stat-subtext">Theory & Lab Courses</div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6">
+                        <div class="stat-card orange">
+                            <div class="stat-top">
+                                <div class="stat-icon orange"><i class="bi bi-calendar-check-fill"></i></div>
+                                <span class="stat-trend up">Term Exams</span>
+                            </div>
+                            <div class="stat-title">Total Examinations</div>
+                            <div class="stat-value" id="statExaminations">0</div>
+                            <div class="stat-subtext">End Term & Midterms</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Secondary Performance Metrics -->
+                <div class="row g-3 mb-4">
+                    <div class="col-md-4">
+                        <div class="stat-card cyan">
+                            <div class="stat-title">University Average Marks</div>
+                            <div class="stat-value text-primary" id="statAvgMarks">0 %</div>
+                            <div class="stat-subtext">Aggregated across all registered exams</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="stat-card green">
+                            <div class="stat-title">Overall Pass Percentage</div>
+                            <div class="stat-value text-success" id="statPassRate">0 %</div>
+                            <div class="stat-subtext">Minimum 40% aggregate threshold</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="stat-card red">
+                            <div class="stat-title">Backlog / Fail Rate</div>
+                            <div class="stat-value text-danger" id="statFailRate">0 %</div>
+                            <div class="stat-subtext">Remedial coaching recommended</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Row -->
+                <div class="row g-4 mb-4">
+                    <div class="col-lg-8">
+                        <div class="erp-card h-100">
+                            <div class="card-header-clean">
+                                <div>
+                                    <h2><i class="bi bi-graph-up text-primary"></i>Student Academic Performance Trend</h2>
+                                    <p>Semester-wise progressive score trajectory with passing benchmark</p>
+                                </div>
+                                <span class="badge bg-light text-primary fw-bold">Live Feed</span>
+                            </div>
+                            <div style="height: 320px;">
+                                <canvas id="chartPerformanceLine"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="erp-card h-100">
+                            <div class="card-header-clean">
+                                <div>
+                                    <h2><i class="bi bi-pie-chart text-success"></i>Pass / Fail Breakdown</h2>
+                                    <p>Current session result ratio</p>
+                                </div>
+                            </div>
+                            <div style="height: 320px;">
+                                <canvas id="chartPassFail"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Subject-Wise Bar Chart -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <div class="erp-card">
+                            <div class="card-header-clean">
+                                <div>
+                                    <h2><i class="bi bi-bar-chart-fill text-primary"></i>Subject-Wise Average Score Analysis</h2>
+                                    <p>Comprehensive comparative analytics across accredited department courses</p>
+                                </div>
+                            </div>
+                            <div style="height: 300px;">
+                                <canvas id="chartSubjectBar"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Registrations and Results -->
+                <div class="row g-4">
+                    <div class="col-lg-6">
+                        <div class="erp-card h-100">
+                            <div class="card-header-clean">
+                                <div>
+                                    <h2><i class="bi bi-person-plus text-primary"></i>Recent Student Registrations</h2>
+                                    <p>Latest auto-incremented student records</p>
+                                </div>
+                                <button class="btn btn-sm btn-outline-primary" onclick="navigateTo('students')">View All</button>
+                            </div>
+                            <div class="erp-table-responsive">
+                                <table class="erp-table">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Student</th>
+                                            <th>Dept</th>
+                                            <th>Semester</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="recentStudentsBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="erp-card h-100">
+                            <div class="card-header-clean">
+                                <div>
+                                    <h2><i class="bi bi-check2-circle text-success"></i>Latest Examination Results</h2>
+                                    <p>Evaluated marksheet summaries</p>
+                                </div>
+                                <button class="btn btn-sm btn-outline-primary" onclick="navigateTo('results')">Open Marksheet</button>
+                            </div>
+                            <div class="erp-table-responsive">
+                                <table class="erp-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Result ID</th>
+                                            <th>Student</th>
+                                            <th>Score & SGPA</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="recentResultsBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 SECTION 2: STUDENT MANAGEMENT
+                 ========================================================= -->
+            <section id="section-students" class="erp-section d-none">
+                <div class="erp-card">
+                    <!-- Action Bar -->
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+                        <div>
+                            <h2 class="fs-4 fw-bold mb-1">Student Information System</h2>
+                            <p class="text-muted mb-0">Manage student records with automatic MySQL IDENTITY primary keys</p>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="badge bg-primary bg-opacity-10 text-primary py-2 px-3 fw-bold" id="studentTotalBadge">0 Students</span>
+                            <button class="btn-erp-primary" onclick="openAddStudentModal()">
+                                <i class="bi bi-plus-lg"></i>Add Student
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Search and Filters -->
+                    <div class="row g-3 mb-3 p-3 bg-light rounded-3">
+                        <div class="col-md-5">
+                            <div class="input-group">
+                                <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
+                                <input type="text" class="form-control-erp border-start-0" id="searchStudentInput"
+                                       placeholder="Search by USN, Full Name, or Email..." oninput="loadStudents(0)">
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <select class="form-select-erp" id="filterStudentDept" onchange="loadStudents(0)">
+                                <option value="">All Departments</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <select class="form-select-erp" id="filterStudentSemester" onchange="loadStudents(0)">
+                                <option value="">All Semesters</option>
+                                <option value="1">Semester 1</option>
+                                <option value="2">Semester 2</option>
+                                <option value="3">Semester 3</option>
+                                <option value="4">Semester 4</option>
+                                <option value="5">Semester 5</option>
+                                <option value="6">Semester 6</option>
+                                <option value="7">Semester 7</option>
+                                <option value="8">Semester 8</option>
+                            </select>
+                        </div>
+                        <div class="col-md-1">
+                            <button class="btn btn-outline-secondary w-100" title="Reset Filters" onclick="document.getElementById('searchStudentInput').value=''; document.getElementById('filterStudentDept').value=''; document.getElementById('filterStudentSemester').value=''; loadStudents(0);">
+                                <i class="bi bi-arrow-clockwise"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Students Table -->
+                    <div class="erp-table-responsive mb-3">
+                        <table class="erp-table">
+                            <thead>
+                                <tr>
+                                    <th>Auto ID</th>
+                                    <th>USN</th>
+                                    <th>Student Details</th>
+                                    <th>Department</th>
+                                    <th>Semester</th>
+                                    <th>Academic Year</th>
+                                    <th>Contact</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="text-muted small">Showing paginated database entities with persistent identity generation</div>
+                        <nav><ul class="pagination pagination-sm mb-0" id="studentPagination"></ul></nav>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 SECTION 3: TEACHERS MANAGEMENT
+                 ========================================================= -->
+            <section id="section-teachers" class="erp-section d-none">
+                <div class="erp-card">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div>
+                            <h2 class="fs-4 fw-bold mb-1">Faculty & Teaching Staff</h2>
+                            <p class="text-muted mb-0">Departmental professors, assistant instructors, and research advisors</p>
+                        </div>
+                        <button class="btn-erp-primary" onclick="openAddTeacherModal()">
+                            <i class="bi bi-plus-lg"></i>Add Faculty
+                        </button>
+                    </div>
+
+                    <div class="erp-table-responsive">
+                        <table class="erp-table">
+                            <thead>
+                                <tr>
+                                    <th>Teacher ID</th>
+                                    <th>Employee Code</th>
+                                    <th>Faculty Name & Qualification</th>
+                                    <th>Designation</th>
+                                    <th>Department</th>
+                                    <th>Contact Info</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="teacherTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 SECTION 4: DEPARTMENTS
+                 ========================================================= -->
+            <section id="section-departments" class="erp-section d-none">
+                <div class="erp-card">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div>
+                            <h2 class="fs-4 fw-bold mb-1">Academic Departments</h2>
+                            <p class="text-muted mb-0">Engineering branches, campus blocks, and departmental leadership</p>
+                        </div>
+                        <button class="btn-erp-primary" onclick="openAddDepartmentModal()">
+                            <i class="bi bi-plus-lg"></i>Add Department
+                        </button>
+                    </div>
+
+                    <div class="row" id="departmentsGrid"></div>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 SECTION 5: SUBJECTS & CURRICULUM
+                 ========================================================= -->
+            <section id="section-subjects" class="erp-section d-none">
+                <div class="erp-card">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div>
+                            <h2 class="fs-4 fw-bold mb-1">Subjects & Course Catalog</h2>
+                            <p class="text-muted mb-0">Undergraduate & postgraduate curricula, credit allocations, and mark schemes</p>
+                        </div>
+                        <button class="btn-erp-primary" onclick="openAddSubjectModal()">
+                            <i class="bi bi-plus-lg"></i>Add Subject
+                        </button>
+                    </div>
+
+                    <div class="erp-table-responsive">
+                        <table class="erp-table">
+                            <thead>
+                                <tr>
+                                    <th>Subject ID</th>
+                                    <th>Code</th>
+                                    <th>Subject Name</th>
+                                    <th>Department</th>
+                                    <th>Semester</th>
+                                    <th>Credits</th>
+                                    <th>Marks Scheme</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="subjectsTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 SECTION 6: EXAMINATIONS
+                 ========================================================= -->
+            <section id="section-examinations" class="erp-section d-none">
+                <div class="erp-card">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div>
+                            <h2 class="fs-4 fw-bold mb-1">Examinations & Schedules</h2>
+                            <p class="text-muted mb-0">Semester evaluation sessions, examination codes, and declaration schedules</p>
+                        </div>
+                        <button class="btn-erp-primary" onclick="openAddExamModal()">
+                            <i class="bi bi-plus-lg"></i>Schedule Examination
+                        </button>
+                    </div>
+
+                    <div class="erp-table-responsive">
+                        <table class="erp-table">
+                            <thead>
+                                <tr>
+                                    <th>Exam ID</th>
+                                    <th>Exam Code</th>
+                                    <th>Examination Title</th>
+                                    <th>Semester & AY</th>
+                                    <th>Dates</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="examinationsTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 SECTION 7: MARKS MANAGEMENT (AUTO-CALCULATIONS)
+                 ========================================================= -->
+            <section id="section-marks" class="erp-section d-none">
+                <div class="erp-card">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                        <div>
+                            <h2 class="fs-4 fw-bold mb-1">Marks Management & Evaluation</h2>
+                            <p class="text-muted mb-0">Interactive marks scoring with live real-time auto-calculation of total, percentage, grade, and pass/fail</p>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button class="btn-erp-primary" onclick="openAddMarksModal()">
+                                <i class="bi bi-plus-circle"></i>Enter Marks
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Filter by Exam -->
+                    <div class="row g-3 mb-3 p-3 bg-light rounded-3">
+                        <div class="col-md-6">
+                            <label class="form-label-erp">Filter by Examination Session:</label>
+                            <select class="form-select-erp" id="filterMarksExam" onchange="loadMarks()">
+                                <option value="">All Examinations</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="erp-table-responsive">
+                        <table class="erp-table">
+                            <thead>
+                                <tr>
+                                    <th>Marks ID</th>
+                                    <th>Student Name</th>
+                                    <th>USN</th>
+                                    <th>Subject</th>
+                                    <th>Internal</th>
+                                    <th>External</th>
+                                    <th>Total Marks</th>
+                                    <th>Percentage</th>
+                                    <th>Grade</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="marksTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 SECTION 8: DIGITAL MARKSHEET & RESULTS
+                 ========================================================= -->
+            <section id="section-results" class="erp-section d-none">
+                <!-- Generator Card -->
+                <div class="erp-card no-print">
+                    <h2 class="fs-4 fw-bold mb-2">Digital Marksheet & Result Generator</h2>
+                    <p class="text-muted mb-4">Select candidate and examination to render verified institutional transcript</p>
+
+                    <div class="row g-3 align-items-end">
+                        <div class="col-md-5">
+                            <label class="form-label-erp">Select Student:</label>
+                            <select class="form-select-erp" id="marksheetStudentSelect">
+                                <option value="">Loading students...</option>
+                            </select>
+                        </div>
+                        <div class="col-md-5">
+                            <label class="form-label-erp">Select Examination:</label>
+                            <select class="form-select-erp" id="marksheetExamSelect">
+                                <option value="">Loading examinations...</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <button class="btn-erp-primary w-100" onclick="generateMarksheetSubmit()">
+                                <i class="bi bi-file-earmark-check"></i>Generate
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Verified Marksheet Transcript Container -->
+                <div class="marksheet-container d-none mb-4" id="digitalMarksheetCard">
+                    <div class="marksheet-watermark">APEX VERIFIED</div>
+
+                    <!-- Action Bar (Hidden during printing) -->
+                    <div class="d-flex justify-content-end gap-2 mb-3 no-print">
+                        <button class="btn btn-sm btn-outline-primary" onclick="printMarksheet()">
+                            <i class="bi bi-printer-fill me-1"></i>Print Result
+                        </button>
+                        <button class="btn btn-sm btn-primary" onclick="downloadMarksheetPDF()">
+                            <i class="bi bi-file-earmark-pdf-fill me-1"></i>Download PDF
+                        </button>
+                    </div>
+
+                    <!-- Institution Header -->
+                    <div class="marksheet-header">
+                        <div class="university-crest">
+                            <i class="bi bi-mortarboard"></i>
+                        </div>
+                        <h2 class="marksheet-title" id="msCollegeName">APEX INSTITUTE OF TECHNOLOGY & SCIENCE</h2>
+                        <div class="marksheet-subtitle" id="msCollegeSub">Accredited 'A++' Grade by NAAC | Approved by AICTE & UGC</div>
+                        <div class="marksheet-subtitle" id="msCollegeAddress">Apex Knowledge Campus, Silicon Valley - 560100</div>
+                        <div class="marksheet-document-name">Official Grade Sheet & Examination Transcript</div>
+                    </div>
+
+                    <!-- Student Profile Grid -->
+                    <div class="marksheet-student-grid">
+                        <div class="student-grid-item">
+                            <span class="grid-label">Student Name:</span>
+                            <span class="grid-value" id="msStudentName">-</span>
+                        </div>
+                        <div class="student-grid-item">
+                            <span class="grid-label">Student ID:</span>
+                            <span class="grid-value"><span class="pk-badge" id="msStudentId">-</span></span>
+                        </div>
+                        <div class="student-grid-item">
+                            <span class="grid-label">University Seat No (USN):</span>
+                            <span class="grid-value"><span class="usn-badge" id="msUsn">-</span></span>
+                        </div>
+                        <div class="student-grid-item">
+                            <span class="grid-label">Department:</span>
+                            <span class="grid-value" id="msDept">-</span>
+                        </div>
+                        <div class="student-grid-item">
+                            <span class="grid-label">Semester & AY:</span>
+                            <span class="grid-value" id="msSemester">-</span>
+                        </div>
+                        <div class="student-grid-item">
+                            <span class="grid-label">Examination:</span>
+                            <span class="grid-value" id="msExam">-</span>
+                        </div>
+                    </div>
+
+                    <!-- Subject-Wise Marks Table -->
+                    <table class="marksheet-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Course Code</th>
+                                <th>Subject Title</th>
+                                <th>Credits</th>
+                                <th>Max Marks</th>
+                                <th>Internal</th>
+                                <th>External</th>
+                                <th>Total</th>
+                                <th>Grade</th>
+                                <th>Result</th>
+                            </tr>
+                        </thead>
+                        <tbody id="msTableBody"></tbody>
+                    </table>
+
+                    <!-- Aggregate Summary Bar -->
+                    <div class="marksheet-summary-panel">
+                        <div>
+                            <div class="summary-stat-label">Total Marks Obtained</div>
+                            <div class="summary-stat-val" id="msTotalObtained">0 / 0</div>
+                        </div>
+                        <div>
+                            <div class="summary-stat-label">Overall Percentage</div>
+                            <div class="summary-stat-val text-primary" id="msPercentage">0%</div>
+                        </div>
+                        <div>
+                            <div class="summary-stat-label">Semester SGPA / Grade</div>
+                            <div class="summary-stat-val"><span id="msSgpa">0.0</span> / <span id="msGrade">-</span></div>
+                        </div>
+                        <div>
+                            <div class="summary-stat-label">Final Result Status</div>
+                            <div class="mt-1"><span class="status-pill pass" id="msResultStatus">PASS</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Signatures & Authentication -->
+                    <div class="marksheet-signatures">
+                        <div class="signature-block">
+                            <div class="small text-muted">Date of Declaration:</div>
+                            <div class="fw-bold" id="msDeclarationDate">2024-11-30</div>
+                        </div>
+                        <div class="signature-block">
+                            <div class="signature-line">Dean of Academics</div>
+                        </div>
+                        <div class="signature-block">
+                            <div class="signature-line">Controller of Examinations</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 SECTION 9: AUTO-INCREMENT ID INSPECTION & VERIFICATION
+                 ========================================================= -->
+            <section id="section-inspector" class="erp-section d-none">
+                <div class="erp-card">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div>
+                            <h2 class="fs-4 fw-bold mb-1"><i class="bi bi-database-check text-primary me-2"></i>Auto-Increment ID Verification Audit</h2>
+                            <p class="text-muted mb-0">Live audit of MySQL AUTO_INCREMENT & JPA @GeneratedValue(strategy = GenerationType.IDENTITY) across all 8 entities</p>
+                        </div>
+                        <button class="btn btn-sm btn-outline-primary" onclick="loadAutoIncrementInspection()">
+                            <i class="bi bi-arrow-repeat me-1"></i>Refresh Audit
+                        </button>
+                    </div>
+
+                    <div class="alert alert-info border-0 rounded-3 mb-4">
+                        <div class="d-flex gap-3">
+                            <i class="bi bi-info-circle-fill fs-3 text-primary"></i>
+                            <div>
+                                <h5 class="fw-bold mb-1">Architecture Guarantee:</h5>
+                                <p class="mb-0 small">
+                                    Every database record is generated strictly via MySQL <code>AUTO_INCREMENT</code>. Users are never requested to manually enter primary IDs. Primary IDs are unique, monotonic, non-reusable after deletion, and bound via referential integrity foreign keys. Business identifiers like <strong>Student USN</strong>, <strong>Faculty Code</strong>, and <strong>Course Code</strong> are validated with independent unique constraints.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="erp-table-responsive">
+                        <table class="erp-table">
+                            <thead>
+                                <tr>
+                                    <th>Entity Name</th>
+                                    <th>MySQL Table</th>
+                                    <th>Primary Key Column</th>
+                                    <th>JPA / Database Strategy</th>
+                                    <th>Active Records</th>
+                                    <th>Current Max ID</th>
+                                    <th>Next Generated ID</th>
+                                    <th>Verified ID Sequence</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inspectorTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 SECTION 10: SETTINGS
+                 ========================================================= -->
+            <section id="section-settings" class="erp-section d-none">
+                <div class="erp-card">
+                    <h2 class="fs-4 fw-bold mb-2">System Configuration & Database Properties</h2>
+                    <p class="text-muted mb-4">Runtime details and active datasource connections</p>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="p-3 bg-light rounded-3">
+                                <h6 class="fw-bold">Database Engine:</h6>
+                                <p class="text-muted small mb-0">MySQL Server 8.0 / InnoDB Dialect (Spring Boot Data JPA)</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-3 bg-light rounded-3">
+                                <h6 class="fw-bold">Primary Key Strategy:</h6>
+                                <p class="text-muted small mb-0">GenerationType.IDENTITY (Auto-Increment, 0 Manual Entry)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+</div>
+
+<!-- =================================================================
+     MODALS
+     ================================================================= -->
+
+<!-- 1. STUDENT MODAL -->
+<div class="modal fade" id="studentModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content erp-modal">
+            <div class="modal-header erp-modal-header">
+                <h5 class="modal-title" id="studentModalTitle">Register New Student</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="studentForm" onsubmit="event.preventDefault(); saveStudentSubmit();">
+                    <input type="hidden" id="studentEditId">
+
+                    <!-- Auto-Increment ID Display -->
+                    <div class="mb-3">
+                        <label class="form-label-erp">Database Student Primary Key (ID):</label>
+                        <input type="text" class="form-control-erp readonly-highlight fw-bold" id="studentModalIdDisplay" readonly>
+                        <small class="text-muted">Generated automatically by database sequence upon saving. Users cannot enter this manually.</small>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label-erp">Student USN (University Seat Number) *</label>
+                            <input type="text" class="form-control-erp text-uppercase" id="studentUsn" placeholder="e.g. 1AP21CS005" required>
+                            <div id="usnFeedback"></div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label-erp">Full Name *</label>
+                            <input type="text" class="form-control-erp" id="studentFullName" placeholder="e.g. Siddharth Sharma" required>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label-erp">Email Address *</label>
+                            <input type="email" class="form-control-erp" id="studentEmail" placeholder="siddharth@apex.edu" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label-erp">Phone Number *</label>
+                            <input type="tel" class="form-control-erp" id="studentPhone" placeholder="+91 9876543210" required>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-4">
+                            <label class="form-label-erp">Academic Department *</label>
+                            <select class="form-select-erp" id="studentDepartment" required></select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label-erp">Current Semester *</label>
+                            <select class="form-select-erp" id="studentSemester" required>
+                                <option value="1">Semester 1</option>
+                                <option value="2">Semester 2</option>
+                                <option value="3">Semester 3</option>
+                                <option value="4">Semester 4</option>
+                                <option value="5" selected>Semester 5</option>
+                                <option value="6">Semester 6</option>
+                                <option value="7">Semester 7</option>
+                                <option value="8">Semester 8</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label-erp">Academic Year *</label>
+                            <input type="text" class="form-control-erp" id="studentAcademicYear" value="2024-2025" required>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label-erp">Gender</label>
+                            <select class="form-select-erp" id="studentGender">
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label-erp">Enrollment Status</label>
+                            <select class="form-select-erp" id="studentStatus">
+                                <option value="ACTIVE" selected>ACTIVE</option>
+                                <option value="INACTIVE">INACTIVE</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label-erp">Residential Address</label>
+                        <textarea class="form-control-erp" id="studentAddress" rows="2" placeholder="Street, City, Postal Code..."></textarea>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn-erp-primary">Save Student</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 2. STUDENT PROFILE ID CARD MODAL -->
+<div class="modal fade" id="studentProfileModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content erp-modal">
+            <div class="modal-header erp-modal-header">
+                <h5 class="modal-title">Official Student Profile ID</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-center p-4">
+                <div class="user-avatar mx-auto mb-3" style="width: 80px; height: 80px; font-size: 2rem; background: var(--grad-primary);" id="profileAvatar">AS</div>
+                <h3 class="fw-bold mb-1" id="profileName">-</h3>
+                <div class="mb-3">
+                    <span class="pk-badge me-2" id="profileIdBadge">#0</span>
+                    <span class="usn-badge" id="profileUsn">-</span>
+                </div>
+                <div class="text-start bg-light p-3 rounded-3 small">
+                    <div class="row mb-2"><div class="col-5 text-muted">Department:</div><div class="col-7 fw-bold" id="profileDept">-</div></div>
+                    <div class="row mb-2"><div class="col-5 text-muted">Academic Term:</div><div class="col-7 fw-bold" id="profileSem">-</div></div>
+                    <div class="row mb-2"><div class="col-5 text-muted">Academic Year:</div><div class="col-7 fw-bold" id="profileYear">-</div></div>
+                    <div class="row mb-2"><div class="col-5 text-muted">Email:</div><div class="col-7 fw-bold" id="profileEmail">-</div></div>
+                    <div class="row mb-2"><div class="col-5 text-muted">Phone:</div><div class="col-7 fw-bold" id="profilePhone">-</div></div>
+                    <div class="row"><div class="col-5 text-muted">Address:</div><div class="col-7 fw-bold" id="profileAddress">-</div></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary w-100" data-bs-dismiss="modal">Close Profile</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 3. MARKS ENTRY MODAL (LIVE AUTO-CALCULATION) -->
+<div class="modal fade" id="marksModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content erp-modal">
+            <div class="modal-header erp-modal-header">
+                <h5 class="modal-title"><i class="bi bi-award me-2"></i>Marks Assessment Entry</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="marksForm" onsubmit="event.preventDefault(); saveMarksSubmit();">
+                    <div class="mb-3">
+                        <label class="form-label-erp">Marks Record Primary Key (Auto-Generated ID):</label>
+                        <input type="text" class="form-control-erp readonly-highlight" id="marksModalIdDisplay" readonly>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label-erp">Select Examination Session *</label>
+                            <select class="form-select-erp" id="marksExamSelect" required></select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label-erp">Select Student Candidate *</label>
+                            <select class="form-select-erp" id="marksStudentSelect" required></select>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label-erp">Select Course Subject *</label>
+                        <select class="form-select-erp" id="marksSubjectSelect" required></select>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label-erp">Internal Marks (Max 40 or 50):</label>
+                            <input type="number" step="0.5" min="0" max="50" class="form-control-erp" id="marksInternal" value="0" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label-erp">External Term Marks (Max 60 or 50):</label>
+                            <input type="number" step="0.5" min="0" max="60" class="form-control-erp" id="marksExternal" value="0" required>
+                        </div>
+                    </div>
+
+                    <!-- Live Dynamic Calculation Card -->
+                    <div class="p-3 bg-light rounded-3 border mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h6 class="fw-bold mb-0 text-primary"><i class="bi bi-cpu-fill me-1"></i>Automatic Real-Time Calculation Engine</h6>
+                            <span class="badge bg-primary">Live Evaluated</span>
+                        </div>
+                        <div class="row text-center g-2">
+                            <div class="col-3">
+                                <div class="text-muted small">Total Marks</div>
+                                <div class="fs-5 fw-bold" id="marksCalcTotal">0.0</div>
+                            </div>
+                            <div class="col-3">
+                                <div class="text-muted small">Percentage</div>
+                                <div class="fs-5 fw-bold" id="marksCalcPercentage">0.0%</div>
+                            </div>
+                            <div class="col-3">
+                                <div class="text-muted small">Grade</div>
+                                <div><span class="grade-badge f" id="marksCalcGrade">-</span></div>
+                            </div>
+                            <div class="col-3">
+                                <div class="text-muted small">Status</div>
+                                <div><span class="status-pill pending" id="marksCalcStatus">PENDING</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn-erp-primary">Record Marks</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 4. TEACHER MODAL -->
+<div class="modal fade" id="teacherModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content erp-modal">
+            <div class="modal-header erp-modal-header">
+                <h5 class="modal-title">Register Faculty Member</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="teacherForm" onsubmit="event.preventDefault(); saveTeacherSubmit();">
+                    <div class="mb-3">
+                        <label class="form-label-erp">Employee Code *</label>
+                        <input type="text" class="form-control-erp text-uppercase" id="teacherCode" placeholder="TCH-105" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label-erp">Full Name *</label>
+                        <input type="text" class="form-control-erp" id="teacherName" placeholder="Dr. Vikram Sarabhai" required>
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label class="form-label-erp">Email *</label>
+                            <input type="email" class="form-control-erp" id="teacherEmail" required>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label-erp">Phone *</label>
+                            <input type="tel" class="form-control-erp" id="teacherPhone" required>
+                        </div>
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label class="form-label-erp">Department *</label>
+                            <select class="form-select-erp" id="teacherDepartment" required></select>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label-erp">Designation *</label>
+                            <input type="text" class="form-control-erp" id="teacherDesignation" placeholder="Assistant Professor" required>
+                        </div>
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-8">
+                            <label class="form-label-erp">Qualification</label>
+                            <input type="text" class="form-control-erp" id="teacherQualification" placeholder="Ph.D. in Computer Science">
+                        </div>
+                        <div class="col-4">
+                            <label class="form-label-erp">Experience (Yrs)</label>
+                            <input type="number" class="form-control-erp" id="teacherExp" value="5">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn-erp-primary">Save Faculty</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 5. DEPARTMENT MODAL -->
+<div class="modal fade" id="departmentModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content erp-modal">
+            <div class="modal-header erp-modal-header">
+                <h5 class="modal-title">Create Academic Department</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="departmentForm" onsubmit="event.preventDefault(); saveDepartmentSubmit();">
+                    <div class="mb-3">
+                        <label class="form-label-erp">Department Code *</label>
+                        <input type="text" class="form-control-erp text-uppercase" id="deptCode" placeholder="e.g. MECH" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label-erp">Department Name *</label>
+                        <input type="text" class="form-control-erp" id="deptName" placeholder="e.g. Mechanical Engineering" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label-erp">Head of Department (HOD)</label>
+                        <input type="text" class="form-control-erp" id="deptHod" placeholder="Dr. S. Kulkarni">
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label class="form-label-erp">Official Email</label>
+                            <input type="email" class="form-control-erp" id="deptEmail">
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label-erp">Phone</label>
+                            <input type="tel" class="form-control-erp" id="deptPhone">
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label-erp">Campus Building / Location</label>
+                        <input type="text" class="form-control-erp" id="deptBuilding" placeholder="Visvesvaraya Block - 2nd Floor">
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn-erp-primary">Create Department</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 6. SUBJECT MODAL -->
+<div class="modal fade" id="subjectModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content erp-modal">
+            <div class="modal-header erp-modal-header">
+                <h5 class="modal-title">Add Course Subject</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="subjectForm" onsubmit="event.preventDefault(); saveSubjectSubmit();">
+                    <div class="row g-2 mb-3">
+                        <div class="col-5">
+                            <label class="form-label-erp">Course Code *</label>
+                            <input type="text" class="form-control-erp text-uppercase" id="subCode" placeholder="CS506" required>
+                        </div>
+                        <div class="col-7">
+                            <label class="form-label-erp">Course Title *</label>
+                            <input type="text" class="form-control-erp" id="subName" placeholder="Cloud Computing" required>
+                        </div>
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label class="form-label-erp">Department *</label>
+                            <select class="form-select-erp" id="subjectDepartment" required></select>
+                        </div>
+                        <div class="col-3">
+                            <label class="form-label-erp">Semester *</label>
+                            <input type="number" min="1" max="8" class="form-control-erp" id="subSemester" value="5" required>
+                        </div>
+                        <div class="col-3">
+                            <label class="form-label-erp">Credits *</label>
+                            <input type="number" min="1" max="6" class="form-control-erp" id="subCredits" value="4" required>
+                        </div>
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-4">
+                            <label class="form-label-erp">Max Internal</label>
+                            <input type="number" class="form-control-erp" id="subMaxInternal" value="40" required>
+                        </div>
+                        <div class="col-4">
+                            <label class="form-label-erp">Max External</label>
+                            <input type="number" class="form-control-erp" id="subMaxExternal" value="60" required>
+                        </div>
+                        <div class="col-4">
+                            <label class="form-label-erp">Passing Marks</label>
+                            <input type="number" class="form-control-erp" id="subPassMarks" value="40" required>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn-erp-primary">Save Course</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 7. EXAMINATION MODAL -->
+<div class="modal fade" id="examModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content erp-modal">
+            <div class="modal-header erp-modal-header">
+                <h5 class="modal-title">Schedule Examination</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="examForm" onsubmit="event.preventDefault(); saveExamSubmit();">
+                    <div class="mb-3">
+                        <label class="form-label-erp">Exam Session Code *</label>
+                        <input type="text" class="form-control-erp text-uppercase" id="examCodeInput" placeholder="EXAM-2025-SEM6" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label-erp">Examination Name *</label>
+                        <input type="text" class="form-control-erp" id="examNameInput" placeholder="Sixth Semester End Term Exam 2025" required>
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label class="form-label-erp">Academic Year *</label>
+                            <input type="text" class="form-control-erp" id="examYearInput" value="2024-2025" required>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label-erp">Semester *</label>
+                            <input type="number" min="1" max="8" class="form-control-erp" id="examSemInput" value="5" required>
+                        </div>
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label class="form-label-erp">Start Date *</label>
+                            <input type="date" class="form-control-erp" id="examStartDate" required>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label-erp">End Date *</label>
+                            <input type="date" class="form-control-erp" id="examEndDate" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label-erp">Status</label>
+                        <select class="form-select-erp" id="examStatus">
+                            <option value="UPCOMING">UPCOMING</option>
+                            <option value="ONGOING">ONGOING</option>
+                            <option value="PUBLISHED" selected>PUBLISHED</option>
+                        </select>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn-erp-primary">Schedule Exam</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- =================================================================
+     SCRIPTS
+     ================================================================= -->
+<!-- Bootstrap 5.3 Bundle JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Chart.js 4.4 -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+<!-- Main Application Script -->
+<script src="/js/app.js"></script>
+
+</body>
+</html>
