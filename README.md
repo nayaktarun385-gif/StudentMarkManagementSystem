@@ -1,4 +1,4 @@
-# Apex University ERP - Academic Management System
+# StudentMarkManagementSystem
 
 An ultra-modern, enterprise-grade University Management ERP dashboard built with **Spring Boot 3**, **MySQL Server 8.0**, **Bootstrap 5.3**, and **Chart.js**.
 
