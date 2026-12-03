@@ -11,18 +11,27 @@ An ultra-modern, enterprise-grade University Management ERP dashboard built with
 The student registration module allows administrators to register students with automatic database ID generation, USN validation, and academic details.
 
 ![Student Registration](docs/images/student-registration.webp)
+<img width="1867" height="916" alt="Screenshot 2026-12-03 122452" src="https://github.com/user-attachments/assets/dffe79c5-b82c-4e1f-8586-efea23d89b5c" />
+
+
 
 ### 2. Executive Dashboard
 
 The executive dashboard displays total students, faculty, curriculum subjects, examinations, university average marks, overall pass percentage, and backlog rate.
 
 ![Executive Dashboard](docs/images/dashboard-overview.webp)
+<img width="1622" height="912" alt="Screenshot 2026-12-03 122525" src="https://github.com/user-attachments/assets/8dab4234-e15f-404a-947c-6e7b4a1bcaaf" />
+
+
 
 ### 3. Subject-Wise Analysis and Recent Records
 
 The analytics section displays subject-wise average scores, recent student registrations, and latest examination results.
 
 ![Subject Analysis](docs/images/subject-analysis-and-recent-records.webp)
+<img width="1583" height="836" alt="Screenshot 2026-12-03 122557" src="https://github.com/user-attachments/assets/20b8d4fb-d46e-494b-b500-f8b099a117c9" />
+
+
 
 ---
 
