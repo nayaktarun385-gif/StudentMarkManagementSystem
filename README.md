@@ -2,6 +2,12 @@
 
 An ultra-modern, enterprise-grade University Management ERP dashboard built with **Spring Boot 3**, **MySQL Server 8.0**, **Bootstrap 5.3**, and **Chart.js**.
 
+## 🌐 Live Deployment
+
+🚀 **Live Demo:** [View Student Mark Management System]([https://your-deployment-link.onrender.com](https://studentmarkmanagementsystem-production.up.railway.app/
+))
+
+
 ---
 
 ## 🖼️ Application Screenshots
