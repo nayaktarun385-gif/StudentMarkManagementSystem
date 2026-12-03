@@ -4,10 +4,9 @@ An ultra-modern, enterprise-grade University Management ERP dashboard built with
 
 ## 🌐 Live Deployment
 
-🚀 **Live Demo:** [View Student Mark Management System]([https://your-deployment-link.onrender.com](https://studentmarkmanagementsystem-production.up.railway.app/
-))
+🚀 **Live Demo:** [Student Mark Management System](https://studentmarkmanagementsystem-production.up.railway.app/)
 
-
+**Deployment Platform:** Railway
 ---
 
 ## 🖼️ Application Screenshots
